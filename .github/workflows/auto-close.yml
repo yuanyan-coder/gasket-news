@@ -1,0 +1,29 @@
+name: auto-close
+
+on:
+  schedule:
+    # 2026-12-08 04:00 UTC = 北京时间 12:00
+    - cron: '0 4 8 12 *'
+  workflow_dispatch:
+
+jobs:
+  close-site:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Remove site files
+        run: |
+          git config user.name "auto-close"
+          git config user.email "auto-close@users.noreply.github.com"
+          rm -f index.html
+          rm -f 1da7723103ccd86036777ffc9358dc32.txt
+          git add -A
+          if git diff --cached --quiet; then
+            echo "already closed"
+          else
+            git commit -m "auto-close: page expired on 2026-12-08"
+            git push
+          fi

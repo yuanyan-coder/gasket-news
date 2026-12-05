@@ -858,5 +858,27 @@ footer .f-brand{font-family:var(--serif);font-size:16px;letter-spacing:3px;color
   onScroll();
 })();
 </script>
+
+<div id="closed-screen" style="display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;box-sizing:border-box;font-family:'PingFang SC','Microsoft YaHei',sans-serif;">
+  <div style="font-family:serif;font-size:26px;font-weight:900;letter-spacing:6px;color:#a31f24;margin-bottom:22px;">瓯江科学评论</div>
+  <div style="font-size:20px;font-weight:700;color:#1a1a1a;margin-bottom:12px;">本页面已按计划关闭</div>
+  <div style="font-size:14px;color:#8c8c8c;line-height:2;">本页面仅限私人小范围分享，已于 2026 年 12 月 8 日 12:00 自动关闭。</div>
+  <div style="margin-top:34px;width:60px;height:3px;background:#a31f24;opacity:.5;border-radius:2px;"></div>
+</div>
+
+<script>
+/* 到期自动关闭：2026-12-08 12:00（北京时间） */
+(function(){
+  try{
+    var expire = new Date('2026-12-08T12:00:00+08:00').getTime();
+    if (Date.now() >= expire) {
+      var el = document.getElementById('closed-screen');
+      el.style.display = 'flex';
+      document.body.innerHTML = el.outerHTML;
+      document.title = '页面已关闭 | 瓯江科学评论';
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
